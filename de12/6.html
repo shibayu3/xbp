@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バイブコーディング｜お出かけ</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: "Noto Sans JP", sans-serif;
+background: #f5f2eb;
+color: #354238;
+line-height: 1.9;
+}
+
+header {
+background: #35483d;
+color: white;
+text-align: center;
+padding: 65px 20px;
+}
+
+header .eyebrow {
+letter-spacing: 4px;
+font-size: 12px;
+}
+
+header h1 {
+font-size: 43px;
+margin: 12px 0;
+}
+
+header p {
+font-size: 15px;
+}
+
+main {
+max-width: 900px;
+margin: 45px auto;
+padding: 0 20px;
+}
+
+section {
+background: white;
+padding: 35px;
+margin-bottom: 28px;
+border-radius: 12px;
+box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+
+h2 {
+font-size: 23px;
+border-left: 5px solid #c2a675;
+padding-left: 15px;
+margin-top: 0;
+}
+
+h3 {
+font-size: 17px;
+margin-bottom: 5px;
+}
+
+p {
+font-size: 15px;
+}
+
+.tag {
+display: inline-block;
+background: #eee9dc;
+border-radius: 20px;
+padding: 4px 13px;
+font-size: 12px;
+margin: 3px;
+}
+
+.app-button {
+display: inline-block;
+background: #35483d;
+color: white;
+text-decoration: none;
+padding: 13px 25px;
+border-radius: 5px;
+margin-top: 15px;
+}
+
+.feature {
+background: #f7f6f1;
+padding: 17px;
+border-radius: 8px;
+margin: 15px 0;
+}
+
+.feature h3 {
+margin-top: 0;
+}
+
+.step {
+border-bottom: 1px solid #e9e6de;
+padding: 13px 0;
+}
+
+.step:last-child {
+border-bottom: none;
+}
+
+.video {
+width: 100%;
+aspect-ratio: 16 / 9;
+border: none;
+border-radius: 8px;
+}
+
+.note {
+background: #f7f6f1;
+padding: 15px;
+border-radius: 8px;
+font-size: 13px;
+color: #777;
+}
+
+.code-details {
+margin: 15px 0;
+border: 1px solid #e5e1d8;
+border-radius: 8px;
+overflow: hidden;
+}
+
+.code-details summary {
+background: #35483d;
+color: white;
+padding: 14px 18px;
+cursor: pointer;
+font-weight: bold;
+}
+
+.code-details pre {
+margin: 0;
+padding: 20px;
+overflow-x: auto;
+background: #202923;
+color: #e7eee8;
+font-size: 12px;
+line-height: 1.6;
+white-space: pre;
+}
+
+footer {
+text-align: center;
+padding: 35px;
+font-size: 12px;
+color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<p class="eyebrow">デザイン演習/バイブコーディング編</p>
+</p>
+<h1>お出かけ</h1>
+<p>おでかけ計画メーカー</p>
+<p>「どこ行く？」を今日でおしまい。</p>
+</header>
+
+<main>
+
+<!-- 1. 作品紹介 -->
+<section>
+<span class="tag">AI × PROGRAMMING</span>
+<span class="tag">WEB APPLICATION</span>
+
+<h2>1. 制作した作品について</h2>
+
+<p>
+GitHub Copilotを活用したバイブコーディングによって
+「お出かけ」というおでかけ計画メーカーを制作しました。
+</p>
+
+<p>
+このアプリは友達や家族、恋人と出かける際に
+行き先や予定を決める手間を減らすことを目的としたアプリです。
+一緒に行く相手や出発地、予算、その日の気分などを入力することで
+条件に合わせたお出かけプランを作成できます。
+</p>
+
+<p>
+自分でお出かけの計画を立てることが苦手な人や
+行き先がなかなか決まらない人でも
+気軽に計画を考えられるアプリを作成しました。
+</p>
+
+<a class="app-button" href="yorimichi/index.html" target="_blank">
+アプリを実際に使ってみる →
+</a>
+</section>
+
+<!-- 2. 機能紹介 -->
+<section>
+<h2>2. プログラムの主な機能</h2>
+
+<div class="feature">
+<h3>① お出かけ条件の設定</h3>
+<p>
+友達・家族・恋人などの同行者や出発地、
+移動手段、移動時間、日付、開始時刻、人数を設定できる。
+</p>
+</div>
+
+<div class="feature">
+<h3>② 予算と気分の設定</h3>
+<p>
+一人当たりの予算やのんびりしたい、
+体を動かしたい、おいしいものを食べたいなど
+その日の気分に合わせて条件を選択できる。
+</p>
+</div>
+
+<div class="feature">
+<h3>③ お出かけプランの作成</h3>
+<p>
+入力した条件をもとにお出かけの行程や
+予算の目安などを表示する。
+</p>
+</div>
+
+<div class="feature">
+<h3>④ 雨の日の代替プラン</h3>
+<p>
+雨の日でも楽しめるように
+屋内スポットを探すための案内を表示する。
+</p>
+</div>
+
+<div class="feature">
+<h3>⑤ 保存・共有機能</h3>
+<p>
+気に入ったお出かけプランを保存したり、
+作成した計画を共有したりできる。
+</p>
+</div>
+
+<div class="feature">
+<h3>⑥ 写真のスライドショー</h3>
+<p>
+トップ画面に日本の風景写真を複数表示し、
+切り替えながら楽しめるようにした。
+</p>
+</div>
+</section>
+
+<!-- 3. AIへの指示 -->
+<section>
+<h2>3. AIへの指示内容</h2>
+
+<p>
+今回の制作ではVisual Studio Codeに搭載されている
+GitHub Copilotを使用しました。
+自分で考えたアプリのアイデアをもとに
+必要な機能やデザインについて指示を出し、
+実際の画面を確認しながら改善を進めました。
+</p>
+
+<div class="step">
+<h3>① アプリの基本的なアイデア</h3>
+<p>
+友達や家族、恋人と出かける際に
+行き先や予定を決める手間を減らせるアプリを考えました。
+同行者や出発地、予算、気分などを入力することで
+お出かけの計画を作成できるものにしたいと指示しました。
+</p>
+</div>
+
+<div class="step">
+<h3>② 必要な機能の追加</h3>
+<p>
+利用する人が自分の希望に合わせて計画を作れるように
+移動手段や移動時間、日付、人数、予算などを
+設定できる機能を追加しました。
+また雨の日の代替案や計画の保存・共有など
+実際に使う場面を考えて機能を充実させました。
+</p>
+</div>
+
+<div class="step">
+<h3>③ デザインの改善</h3>
+<p>
+旅行サイトのような見やすく落ち着いたデザインを目指しました。
+日本の風景写真を使ったスライドショーを取り入れ
+写真の枚数や背景の雰囲気、アプリの名前なども
+確認しながら変更しました。
+</p>
+</div>
+
+<div class="step">
+<h3>④ 制作中の修正</h3>
+<p>
+最初に作成された画面を確認し、
+自分のイメージと異なる部分について修正を依頼しました。
+特に、写真の表示方法や背景のデザイン、
+全体の色合いなどを調整し、
+使いやすさと見た目の両方を意識しました。
+</p>
+</div>
+
+<p>
+このようにAIにすべてを任せるのではなく、
+自分で完成イメージを考え、実際の画面を確認しながら
+改善を繰り返しました。
+</p>
+</section>
+
+<!-- 4. 動作動画 -->
+<section>
+<h2>4. 実際の動作動画</h2>
+<iframe
+class="video"
+src="https://www.youtube.com/embed/ここに動画ID"
+title="お出かけアプリの操作動画"
+allowfullscreen>
+</iframe>
+</section>
+
+<!-- 5. ソースコード -->
+<section>
+<h2>5. プログラムのソースコード</h2>
+
+<p>
+今回制作したお出かけ計画メーカーのHTMLソースコードです。
+下の項目をクリックすると実際に使用したコードを確認できます。
+</p>
+
+<details class="code-details">
+<summary>HTMLソースコードを表示する（index.html）</summary>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;meta name="theme-color" content="#f5f2eb"&gt;
+&lt;title&gt;お出かけ — おでかけ計画メーカー&lt;/title&gt;
+&lt;link rel="stylesheet" href="styles.css?v=20261205-night-icon"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="app"&gt;
+&lt;header class="topbar"&gt;
+&lt;a class="brand" href="#" aria-label="お出かけ ホーム"&gt;&lt;span class="brand-icon" aria-hidden="true"&gt;&lt;svg viewBox="0 0 32 32" focusable="false"&gt;&lt;circle cx="23" cy="7" r="2.5" fill="#e2c98e"/&gt;&lt;path d="M3 26V17h6v9M11 26V11h6v15M19 26V15h5v11M26 26V19h3v7" fill="#d8c38f"/&gt;&lt;path d="M2 27.5h28" stroke="rgba(255,255,255,.72)" stroke-width="1"/&gt;&lt;path d="M13 14v1M13 17v1M13 20v1M21 18v1M27 21v1" stroke="#27362d" stroke-width="1.5"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;お出かけ&lt;small&gt;GOOD DAYS, WELL PLANNED&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;nav class="top-nav" aria-label="メインメニュー"&gt;
+&lt;button class="nav-button active" data-view="planner"&gt;計画をつくる&lt;/button&gt;
+&lt;button class="nav-button" data-view="saved"&gt;保存した計画 &lt;span id="savedCount"&gt;0&lt;/span&gt;&lt;/button&gt;
+&lt;/nav&gt;
+&lt;div class="top-tag"&gt;&lt;span&gt;&lt;/span&gt; いつもの日を、ちょっと特別に&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+&lt;section id="plannerView" class="view"&gt;
+&lt;section class="hero"&gt;
+&lt;div class="hero-slides" aria-hidden="true"&gt;
+&lt;div class="hero-slide is-active" data-slide="0"&gt;&lt;/div&gt;
+&lt;div class="hero-slide" data-slide="1"&gt;&lt;/div&gt;
+&lt;div class="hero-slide" data-slide="2"&gt;&lt;/div&gt;
+&lt;div class="hero-slide" data-slide="3"&gt;&lt;/div&gt;
+&lt;div class="hero-slide" data-slide="4"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="hero-content"&gt;
+&lt;p class="eyebrow"&gt;&lt;span class="sun-mark"&gt;✳&lt;/span&gt; YOUR PERSONAL OUTING PLANNER&lt;/p&gt;
+&lt;h1&gt;「どこ行く？」を、&lt;br&gt;&lt;em&gt;今日でおしまい。&lt;/em&gt;&lt;/h1&gt;
+&lt;p class="hero-lede"&gt;相手と気分を教えてくれたら、あとはおまかせ。&lt;br&gt;行程も予算も、まるごと考えます。&lt;/p&gt;
+&lt;a href="#planner" class="hero-cta"&gt;おでかけを計画する &lt;span&gt;↓&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="hero-art" aria-hidden="true"&gt;
+&lt;div class="sun"&gt;&lt;/div&gt;
+&lt;div class="hill hill-back"&gt;&lt;/div&gt;&lt;div class="hill hill-front"&gt;&lt;/div&gt;
+&lt;div class="road"&gt;&lt;/div&gt;
+&lt;div class="art-caption"&gt;a little adventure&lt;br&gt;is waiting for you.&lt;/div&gt;
+&lt;/div&gt;
+&lt;span class="hero-index"&gt;日本の景色に、ふらっと出かけよう&lt;/span&gt;
+&lt;div class="hero-photo-caption" id="heroPhotoCaption"&gt;富士山と桜&lt;/div&gt;
+&lt;div class="hero-slider-controls" role="group" aria-label="背景写真の操作"&gt;
+&lt;button class="hero-arrow" id="heroPrevious" type="button" aria-label="前の写真"&gt;‹&lt;/button&gt;
+&lt;div class="hero-dots" role="group" aria-label="写真を選択"&gt;
+&lt;button class="hero-dot is-active" type="button" aria-label="1枚目の写真" aria-pressed="true"&gt;&lt;/button&gt;
+&lt;button class="hero-dot" type="button" aria-label="2枚目の写真" aria-pressed="false"&gt;&lt;/button&gt;
+&lt;button class="hero-dot" type="button" aria-label="3枚目の写真" aria-pressed="false"&gt;&lt;/button&gt;
+&lt;button class="hero-dot" type="button" aria-label="4枚目の写真" aria-pressed="false"&gt;&lt;/button&gt;
+&lt;button class="hero-dot" type="button" aria-label="5枚目の写真" aria-pressed="false"&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;button class="hero-arrow" id="heroNext" type="button" aria-label="次の写真"&gt;›&lt;/button&gt;
+&lt;button class="hero-pause" id="heroPause" type="button" aria-label="スライドショーを一時停止"&gt;Ⅱ&lt;/button&gt;
+&lt;span class="hero-slide-count" id="heroSlideCount" aria-live="polite"&gt;01 / 05&lt;/span&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="planner-layout" id="planner"&gt;
+&lt;div class="form-column"&gt;
+&lt;div class="section-title"&gt;
+&lt;p class="eyebrow"&gt;LET'S MAKE A PLAN&lt;/p&gt;
+&lt;h2&gt;今日は誰と、どんな日？&lt;/h2&gt;
+&lt;p&gt;ざっくり選ぶだけで大丈夫。&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;form id="planForm"&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;01&lt;/span&gt; 誰と行く？&lt;/legend&gt;
+&lt;div class="choice-row" id="companyChoices"&gt;
+&lt;label class="choice-card selected"&gt;&lt;input type="radio" name="company" value="friends" checked&gt;&lt;span class="choice-icon"&gt;♧&lt;/span&gt;&lt;b&gt;友達&lt;/b&gt;&lt;small&gt;わいわい楽しむ&lt;/small&gt;&lt;/label&gt;
+&lt;label class="choice-card"&gt;&lt;input type="radio" name="company" value="family"&gt;&lt;span class="choice-icon"&gt;⌂&lt;/span&gt;&lt;b&gt;家族&lt;/b&gt;&lt;small&gt;みんなでゆったり&lt;/small&gt;&lt;/label&gt;
+&lt;label class="choice-card"&gt;&lt;input type="radio" name="company" value="couple"&gt;&lt;span class="choice-icon"&gt;♡&lt;/span&gt;&lt;b&gt;恋人&lt;/b&gt;&lt;small&gt;ふたりの時間&lt;/small&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;02&lt;/span&gt; どこから出発？&lt;/legend&gt;
+&lt;label class="text-field"&gt;&lt;span class="field-icon"&gt;⌖&lt;/span&gt;&lt;input id="areaInput" name="area" type="text" placeholder="例：東京都 吉祥寺 / 大阪 梅田" autocomplete="address-level2" required maxlength="60"&gt;&lt;span class="field-hint"&gt;市区町村・駅名など&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;div class="form-pair"&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;03&lt;/span&gt; 移動手段&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;移動手段&lt;/span&gt;
+&lt;select id="transportSelect"&gt;
+&lt;option value="transit" selected&gt;電車・バス&lt;/option&gt;
+&lt;option value="walk"&gt;徒歩&lt;/option&gt;
+&lt;option value="bike"&gt;自転車&lt;/option&gt;
+&lt;option value="car"&gt;車&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;04&lt;/span&gt; 片道の移動時間上限&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;片道の移動時間上限&lt;/span&gt;
+&lt;select id="travelLimitSelect"&gt;
+&lt;option value="15"&gt;15分以内&lt;/option&gt;
+&lt;option value="30" selected&gt;30分以内&lt;/option&gt;
+&lt;option value="60"&gt;1時間以内&lt;/option&gt;
+&lt;option value="120"&gt;2時間以内&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;/div&gt;
+
+&lt;div class="form-pair"&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;05&lt;/span&gt; いつ行く？&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;日付&lt;/span&gt;&lt;input id="dateInput" type="date" required&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;06&lt;/span&gt; 何時から？&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;開始時刻&lt;/span&gt;
+&lt;select id="startTimeSelect"&gt;
+&lt;option value="09:30"&gt;9:30ごろ&lt;/option&gt;
+&lt;option value="10:00"&gt;10:00ごろ&lt;/option&gt;
+&lt;option value="10:30" selected&gt;10:30ごろ&lt;/option&gt;
+&lt;option value="11:00"&gt;11:00ごろ&lt;/option&gt;
+&lt;option value="13:00"&gt;13:00ごろ&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;/div&gt;
+
+&lt;div class="form-pair"&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;07&lt;/span&gt; 何時間くらい？&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;所要時間&lt;/span&gt;
+&lt;select id="durationSelect"&gt;
+&lt;option value="short"&gt;3時間くらい&lt;/option&gt;
+&lt;option value="half" selected&gt;半日（5〜6時間）&lt;/option&gt;
+&lt;option value="full"&gt;1日たっぷり&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;08&lt;/span&gt; 何人で行く？&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;人数&lt;/span&gt;
+&lt;select id="peopleSelect"&gt;
+&lt;option value="2"&gt;2人&lt;/option&gt;
+&lt;option value="3" selected&gt;3人&lt;/option&gt;
+&lt;option value="4"&gt;4人&lt;/option&gt;
+&lt;option value="5"&gt;5人&lt;/option&gt;
+&lt;option value="6"&gt;6人以上&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;09&lt;/span&gt; ひとりの予算は？&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;予算&lt;/span&gt;
+&lt;select id="budgetSelect"&gt;
+&lt;option value="3000"&gt;〜3,000円&lt;/option&gt;
+&lt;option value="5000" selected&gt;〜5,000円&lt;/option&gt;
+&lt;option value="10000"&gt;〜10,000円&lt;/option&gt;
+&lt;option value="20000"&gt;気にしない&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;/div&gt;
+
+&lt;fieldset class="form-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;10&lt;/span&gt; 今日の気分は？&lt;/legend&gt;
+&lt;label class="select-field"&gt;&lt;span class="sr-only"&gt;気分&lt;/span&gt;
+&lt;select id="moodSelect"&gt;
+&lt;option value="relax"&gt;のんびり癒やされたい&lt;/option&gt;
+&lt;option value="active"&gt;体を動かしたい&lt;/option&gt;
+&lt;option value="food"&gt;おいしいものを食べたい&lt;/option&gt;
+&lt;option value="culture"&gt;新しいものに出会いたい&lt;/option&gt;
+&lt;option value="surprise" selected&gt;おまかせ・意外なこと&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="form-group weather-group"&gt;
+&lt;legend&gt;&lt;span class="step-number"&gt;11&lt;/span&gt; 屋内と屋外、どっちがいい？&lt;/legend&gt;
+&lt;div class="segmented" id="venueChoices"&gt;
+&lt;label class="selected"&gt;&lt;input type="radio" name="venue" value="any" checked&gt;&lt;span&gt;どちらでも&lt;/span&gt;&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="venue" value="indoor"&gt;&lt;span&gt;屋内がいい&lt;/span&gt;&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="venue" value="outdoor"&gt;&lt;span&gt;外に出たい&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;label class="kids-toggle hidden" id="kidsToggle"&gt;&lt;input type="checkbox" id="kidsCheckbox"&gt;&lt;span&gt;小さな子どもと一緒&lt;/span&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;button class="generate-button" type="submit"&gt;&lt;span&gt;おでかけプランをつくる&lt;/span&gt;&lt;b&gt;↗&lt;/b&gt;&lt;/button&gt;
+&lt;p class="form-footnote"&gt;プランは何度でも作り直せます。気軽にどうぞ。&lt;/p&gt;
+&lt;/form&gt;
+&lt;/div&gt;
+
+&lt;aside class="aside-note"&gt;
+&lt;div class="note-stamp"&gt;GOOD&lt;br&gt;DAY&lt;/div&gt;
+&lt;p class="eyebrow"&gt;A NOTE FOR YOU&lt;/p&gt;
+&lt;h3&gt;完璧な計画&lt;br&gt;じゃなくていい。&lt;/h3&gt;
+&lt;p&gt;大切な人と過ごす時間は、それだけでもう特別。プランは会話のきっかけくらいに、自由にアレンジしてね。&lt;/p&gt;
+&lt;div class="note-doodle"&gt;☼&lt;/div&gt;
+&lt;small&gt;made for your little moments&lt;/small&gt;
+&lt;/aside&gt;
+&lt;/section&gt;
+
+&lt;section class="results-section hidden" id="resultsSection" aria-live="polite"&gt;
+&lt;div class="results-topline"&gt;
+&lt;p class="eyebrow"&gt;YOUR DAY, THOUGHTFULLY PLANNED&lt;/p&gt;
+&lt;button id="newPlanButton" class="reroll-button"&gt;別のプランをつくる &lt;span&gt;↻&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="plan-header"&gt;
+&lt;div&gt;
+&lt;p class="plan-date" id="planDate"&gt;&lt;/p&gt;
+&lt;h2 id="planTitle"&gt;のんびり街さんぽ&lt;/h2&gt;
+&lt;p id="planSubtitle"&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="plan-actions"&gt;
+&lt;button id="savePlanButton" class="save-plan-button"&gt;♡ &lt;span&gt;保存する&lt;/span&gt;&lt;/button&gt;
+&lt;button id="sharePlanButton" class="share-button"&gt;↗ &lt;span&gt;共有&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="summary-strip"&gt;
+&lt;div&gt;&lt;small&gt;ひとりの予算目安&lt;/small&gt;&lt;strong id="estimatedBudget"&gt;約 ¥3,000&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;small&gt;みんなの合計目安&lt;/small&gt;&lt;strong id="groupBudget"&gt;約 ¥9,000&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;small&gt;プランの長さ&lt;/small&gt;&lt;strong id="plannedDuration"&gt;半日&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;small&gt;おでかけエリア&lt;/small&gt;&lt;strong id="planArea"&gt;—&lt;/strong&gt;&lt;/div&gt;
+&lt;div&gt;&lt;small&gt;移動条件&lt;/small&gt;&lt;strong id="travelCondition"&gt;電車・バス / 片道30分以内&lt;/strong&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="itinerary" id="itinerary"&gt;&lt;/div&gt;
+&lt;div class="plan-extras"&gt;
+&lt;article class="extra-card"&gt;
+&lt;span class="extra-icon"&gt;☂&lt;/span&gt;
+&lt;div&gt;&lt;small&gt;雨の日プラン&lt;/small&gt;&lt;p id="rainPlan"&gt;&lt;/p&gt;&lt;a id="rainSearch" href="#" target="_blank" rel="noopener noreferrer"&gt;屋内スポットを地図で探す ↗&lt;/a&gt;&lt;/div&gt;
+&lt;/article&gt;
+&lt;article class="extra-card"&gt;
+&lt;span class="extra-icon"&gt;✓&lt;/span&gt;
+&lt;div&gt;&lt;small&gt;出発前のチェック&lt;/small&gt;&lt;p id="checklist"&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;p class="disclaimer"&gt;場所は検索候補です。営業日・料金・予約状況は、訪問前に各施設でご確認ください。&lt;/p&gt;
+&lt;/section&gt;
+&lt;/section&gt;
+
+&lt;section id="savedView" class="view hidden"&gt;
+&lt;div class="saved-heading"&gt;&lt;p class="eyebrow"&gt;YOUR LITTLE ARCHIVE&lt;/p&gt;&lt;h1&gt;保存した計画&lt;/h1&gt;&lt;p&gt;あとで行きたいプランをまとめておけます。&lt;/p&gt;&lt;/div&gt;
+&lt;div class="saved-plans" id="savedPlans"&gt;&lt;/div&gt;
+&lt;div class="saved-empty" id="savedEmpty"&gt;&lt;span&gt;✳&lt;/span&gt;&lt;h2&gt;まだ計画はありません&lt;/h2&gt;&lt;p&gt;気になるプランを作って、♡保存するを押してね。&lt;/p&gt;&lt;button id="startPlanning"&gt;計画をつくる →&lt;/button&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="footer"&gt;&lt;span&gt;お出かけ&lt;/span&gt;&lt;span&gt;行き先から、いい一日へ。&lt;/span&gt;&lt;span&gt;Plan ideas, not live booking information.&lt;/span&gt;&lt;/footer&gt;
+&lt;/div&gt;
+&lt;div class="toast" id="toast" role="status" aria-live="polite"&gt;&lt;/div&gt;
+&lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+</section>
+
+</main>
+
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>お出かけ — おでかけ計画メーカー</title>
+  <link rel="stylesheet" href="styles.css?v=20261205-night-icon">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="お出かけ ホーム"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="23" cy="7" r="2.5" fill="#e2c98e"/><path d="M3 26V17h6v9M11 26V11h6v15M19 26V15h5v11M26 26V19h3v7" fill="#d8c38f"/><path d="M2 27.5h28" stroke="rgba(255,255,255,.72)" stroke-width="1"/><path d="M13 14v1M13 17v1M13 20v1M21 18v1M27 21v1" stroke="#27362d" stroke-width="1.5"/></svg></span><span>お出かけ<small>GOOD DAYS, WELL PLANNED</small></span></a>
+      <nav class="top-nav" aria-label="メインメニュー">
+        <button class="nav-button active" data-view="planner">計画をつくる</button>
+        <button class="nav-button" data-view="saved">保存した計画 <span id="savedCount">0</span></button>
+      </nav>
+      <div class="top-tag"><span></span> いつもの日を、ちょっと特別に</div>
+    </header>
+
+    <main>
+      <section id="plannerView" class="view">
+        <section class="hero">
+          <div class="hero-slides" aria-hidden="true">
+            <div class="hero-slide is-active" data-slide="0"></div>
+            <div class="hero-slide" data-slide="1"></div>
+            <div class="hero-slide" data-slide="2"></div>
+            <div class="hero-slide" data-slide="3"></div>
+            <div class="hero-slide" data-slide="4"></div>
+          </div>
+          <div class="hero-content">
+            <p class="eyebrow"><span class="sun-mark">✳</span> YOUR PERSONAL OUTING PLANNER</p>
+            <h1>「どこ行く？」を、<br><em>今日でおしまい。</em></h1>
+            <p class="hero-lede">相手と気分を教えてくれたら、あとはおまかせ。<br>行程も予算も、まるごと考えます。</p>
+            <a href="#planner" class="hero-cta">おでかけを計画する <span>↓</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="road"></div>
+            <div class="art-caption">a little adventure<br>is waiting for you.</div>
+          </div>
+          <span class="hero-index">日本の景色に、ふらっと出かけよう</span>
+          <div class="hero-photo-caption" id="heroPhotoCaption">富士山と桜</div>
+          <div class="hero-slider-controls" role="group" aria-label="背景写真の操作">
+            <button class="hero-arrow" id="heroPrevious" type="button" aria-label="前の写真">‹</button>
+            <div class="hero-dots" role="group" aria-label="写真を選択">
+              <button class="hero-dot is-active" type="button" aria-label="1枚目の写真" aria-pressed="true"></button>
+              <button class="hero-dot" type="button" aria-label="2枚目の写真" aria-pressed="false"></button>
+              <button class="hero-dot" type="button" aria-label="3枚目の写真" aria-pressed="false"></button>
+              <button class="hero-dot" type="button" aria-label="4枚目の写真" aria-pressed="false"></button>
+              <button class="hero-dot" type="button" aria-label="5枚目の写真" aria-pressed="false"></button>
+            </div>
+            <button class="hero-arrow" id="heroNext" type="button" aria-label="次の写真">›</button>
+            <button class="hero-pause" id="heroPause" type="button" aria-label="スライドショーを一時停止">Ⅱ</button>
+            <span class="hero-slide-count" id="heroSlideCount" aria-live="polite">01 / 05</span>
+          </div>
+        </section>
+
+        <section class="planner-layout" id="planner">
+          <div class="form-column">
+            <div class="section-title">
+              <p class="eyebrow">LET'S MAKE A PLAN</p>
+              <h2>今日は誰と、どんな日？</h2>
+              <p>ざっくり選ぶだけで大丈夫。</p>
+            </div>
+
+            <form id="planForm">
+              <fieldset class="form-group">
+                <legend><span class="step-number">01</span> 誰と行く？</legend>
+                <div class="choice-row" id="companyChoices">
+                  <label class="choice-card selected"><input type="radio" name="company" value="friends" checked><span class="choice-icon">♧</span><b>友達</b><small>わいわい楽しむ</small></label>
+                  <label class="choice-card"><input type="radio" name="company" value="family"><span class="choice-icon">⌂</span><b>家族</b><small>みんなでゆったり</small></label>
+                  <label class="choice-card"><input type="radio" name="company" value="couple"><span class="choice-icon">♡</span><b>恋人</b><small>ふたりの時間</small></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-group">
+                <legend><span class="step-number">02</span> どこから出発？</legend>
+                <label class="text-field"><span class="field-icon">⌖</span><input id="areaInput" name="area" type="text" placeholder="例：東京都 吉祥寺 / 大阪 梅田" autocomplete="address-level2" required maxlength="60"><span class="field-hint">市区町村・駅名など</span></label>
+              </fieldset>
+
+              <div class="form-pair">
+                <fieldset class="form-group">
+                  <legend><span class="step-number">03</span> 移動手段</legend>
+                  <label class="select-field"><span class="sr-only">移動手段</span>
+                    <select id="transportSelect">
+                      <option value="transit" selected>電車・バス</option>
+                      <option value="walk">徒歩</option>
+                      <option value="bike">自転車</option>
+                      <option value="car">車</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <fieldset class="form-group">
+                  <legend><span class="step-number">04</span> 片道の移動時間上限</legend>
+                  <label class="select-field"><span class="sr-only">片道の移動時間上限</span>
+                    <select id="travelLimitSelect">
+                      <option value="15">15分以内</option>
+                      <option value="30" selected>30分以内</option>
+                      <option value="60">1時間以内</option>
+                      <option value="120">2時間以内</option>
+                    </select>
+                  </label>
+                </fieldset>
+              </div>
+
+              <div class="form-pair">
+                <fieldset class="form-group">
+                  <legend><span class="step-number">05</span> いつ行く？</legend>
+                  <label class="select-field"><span class="sr-only">日付</span><input id="dateInput" type="date" required></label>
+                </fieldset>
+                <fieldset class="form-group">
+                  <legend><span class="step-number">06</span> 何時から？</legend>
+                  <label class="select-field"><span class="sr-only">開始時刻</span>
+                    <select id="startTimeSelect">
+                      <option value="09:30">9:30ごろ</option>
+                      <option value="10:00">10:00ごろ</option>
+                      <option value="10:30" selected>10:30ごろ</option>
+                      <option value="11:00">11:00ごろ</option>
+                      <option value="13:00">13:00ごろ</option>
+                    </select>
+                  </label>
+                </fieldset>
+              </div>
+
+              <div class="form-pair">
+                <fieldset class="form-group">
+                  <legend><span class="step-number">07</span> 何時間くらい？</legend>
+                  <label class="select-field"><span class="sr-only">所要時間</span>
+                    <select id="durationSelect">
+                      <option value="short">3時間くらい</option>
+                      <option value="half" selected>半日（5〜6時間）</option>
+                      <option value="full">1日たっぷり</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <fieldset class="form-group">
+                  <legend><span class="step-number">08</span> 何人で行く？</legend>
+                  <label class="select-field"><span class="sr-only">人数</span>
+                    <select id="peopleSelect">
+                      <option value="2">2人</option>
+                      <option value="3" selected>3人</option>
+                      <option value="4">4人</option>
+                      <option value="5">5人</option>
+                      <option value="6">6人以上</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <fieldset class="form-group">
+                  <legend><span class="step-number">09</span> ひとりの予算は？</legend>
+                  <label class="select-field"><span class="sr-only">予算</span>
+                    <select id="budgetSelect">
+                      <option value="3000">〜3,000円</option>
+                      <option value="5000" selected>〜5,000円</option>
+                      <option value="10000">〜10,000円</option>
+                      <option value="20000">気にしない</option>
+                    </select>
+                  </label>
+                </fieldset>
+              </div>
+
+              <fieldset class="form-group">
+                <legend><span class="step-number">10</span> 今日の気分は？</legend>
+                <label class="select-field"><span class="sr-only">気分</span>
+                  <select id="moodSelect">
+                    <option value="relax">のんびり癒やされたい</option>
+                    <option value="active">体を動かしたい</option>
+                    <option value="food">おいしいものを食べたい</option>
+                    <option value="culture">新しいものに出会いたい</option>
+                    <option value="surprise" selected>おまかせ・意外なこと</option>
+                  </select>
+                </label>
+              </fieldset>
+
+              <fieldset class="form-group weather-group">
+                <legend><span class="step-number">11</span> 屋内と屋外、どっちがいい？</legend>
+                <div class="segmented" id="venueChoices">
+                  <label class="selected"><input type="radio" name="venue" value="any" checked><span>どちらでも</span></label>
+                  <label><input type="radio" name="venue" value="indoor"><span>屋内がいい</span></label>
+                  <label><input type="radio" name="venue" value="outdoor"><span>外に出たい</span></label>
+                </div>
+                <label class="kids-toggle hidden" id="kidsToggle"><input type="checkbox" id="kidsCheckbox"><span>小さな子どもと一緒</span></label>
+              </fieldset>
+
+              <button class="generate-button" type="submit"><span>おでかけプランをつくる</span><b>↗</b></button>
+              <p class="form-footnote">プランは何度でも作り直せます。気軽にどうぞ。</p>
+            </form>
+          </div>
+
+          <aside class="aside-note">
+            <div class="note-stamp">GOOD<br>DAY</div>
+            <p class="eyebrow">A NOTE FOR YOU</p>
+            <h3>完璧な計画<br>じゃなくていい。</h3>
+            <p>大切な人と過ごす時間は、それだけでもう特別。プランは会話のきっかけくらいに、自由にアレンジしてね。</p>
+            <div class="note-doodle">☼</div>
+            <small>made for your little moments</small>
+          </aside>
+        </section>
+
+        <section class="results-section hidden" id="resultsSection" aria-live="polite">
+          <div class="results-topline">
+            <p class="eyebrow">YOUR DAY, THOUGHTFULLY PLANNED</p>
+            <button id="newPlanButton" class="reroll-button">別のプランをつくる <span>↻</span></button>
+          </div>
+          <div class="plan-header">
+            <div>
+              <p class="plan-date" id="planDate"></p>
+              <h2 id="planTitle">のんびり街さんぽ</h2>
+              <p id="planSubtitle"></p>
+            </div>
+            <div class="plan-actions">
+              <button id="savePlanButton" class="save-plan-button">♡ <span>保存する</span></button>
+              <button id="sharePlanButton" class="share-button">↗ <span>共有</span></button>
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div><small>ひとりの予算目安</small><strong id="estimatedBudget">約 ¥3,000</strong></div>
+            <div><small>みんなの合計目安</small><strong id="groupBudget">約 ¥9,000</strong></div>
+            <div><small>プランの長さ</small><strong id="plannedDuration">半日</strong></div>
+            <div><small>おでかけエリア</small><strong id="planArea">—</strong></div>
+            <div><small>移動条件</small><strong id="travelCondition">電車・バス / 片道30分以内</strong></div>
+          </div>
+
+          <div class="itinerary" id="itinerary"></div>
+          <div class="plan-extras">
+            <article class="extra-card">
+              <span class="extra-icon">☂</span>
+              <div><small>雨の日プラン</small><p id="rainPlan"></p><a id="rainSearch" href="#" target="_blank" rel="noopener noreferrer">屋内スポットを地図で探す ↗</a></div>
+            </article>
+            <article class="extra-card">
+              <span class="extra-icon">✓</span>
+              <div><small>出発前のチェック</small><p id="checklist"></p></div>
+            </article>
+          </div>
+          <p class="disclaimer">場所は検索候補です。営業日・料金・予約状況は、訪問前に各施設でご確認ください。</p>
+        </section>
+      </section>
+
+      <section id="savedView" class="view hidden">
+        <div class="saved-heading"><p class="eyebrow">YOUR LITTLE ARCHIVE</p><h1>保存した計画</h1><p>あとで行きたいプランをまとめておけます。</p></div>
+        <div class="saved-plans" id="savedPlans"></div>
+        <div class="saved-empty" id="savedEmpty"><span>✳</span><h2>まだ計画はありません</h2><p>気になるプランを作って、♡保存するを押してね。</p><button id="startPlanning">計画をつくる →</button></div>
+      </section>
+    </main>
+    <footer class="footer"><span>お出かけ</span><span>行き先から、いい一日へ。</span><span>Plan ideas, not live booking information.</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
