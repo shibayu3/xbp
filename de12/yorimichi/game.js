@@ -406,7 +406,7 @@ function buildTimedStops(specs, startTime, area, duration, transport, travelLimi
     time:`${departAt} – ${formatTime(cursor)}`,
     label:`出発・${transportNames[transport]}で移動`,
     title:"最初のスポットへ",
-    description:`片道${travelLimit}分以内の候補を想定。実際の所要時間は地図で確認してください。`,
+    description:`片道${formatTravelLimit(travelLimit)}以内の候補を想定。実際の所要時間は地図で確認してください。`,
     icon:"↗",
     query:first.query,
     cost:0,
@@ -436,7 +436,7 @@ function buildTimedStops(specs, startTime, area, duration, transport, travelLimi
         time:`${travelStart} – ${formatTime(cursor)}`,
         label:"移動・ひと息",
         title:"次の場所へ移動",
-        description:`${transportNames[transport]}で移動。片道${travelLimit}分以内の範囲で候補を探そう。`,
+        description:`${transportNames[transport]}で移動。片道${formatTravelLimit(travelLimit)}以内の範囲で候補を探そう。`,
         icon:"↗",
         query:next.query,
         cost:0,
@@ -458,6 +458,14 @@ function formatTime(totalMinutes) {
   const hours = Math.floor(normalized / 60);
   const minutes = normalized % 60;
   return `${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}`;
+}
+
+function formatTravelLimit(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  return hours
+    ? `${hours}時間${remainingMinutes ? `${remainingMinutes}分` : ""}`
+    : `${minutes}分`;
 }
 
 function mapSearch(area, query) {
@@ -504,13 +512,13 @@ function renderPlan(plan) {
   const warning = plan.estimatedCost.exceeds ? "｜予算を超える可能性があります" : "";
   const peopleLabel = plan.people >= 6 ? "6人以上" : `${plan.people}人`;
   const transportName = plan.transportName || transportNames[plan.transport] || transportNames.transit;
-  const travelLimit = plan.travelLimit || 30;
-  $("planSubtitle").textContent = `${peopleLabel}で ${plan.moodName}｜${transportName}・片道${travelLimit}分以内｜${capText}${warning}`;
+  const travelLimit = formatTravelLimit(plan.travelLimit || 30);
+  $("planSubtitle").textContent = `${peopleLabel}で ${plan.moodName}｜${transportName}・片道${travelLimit}以内｜${capText}${warning}`;
   $("estimatedBudget").textContent = `約 ${yen(plan.estimatedCost.perPerson)} / 人`;
   $("groupBudget").textContent = `約 ${yen(plan.estimatedCost.group)}`;
   $("plannedDuration").textContent = plan.durationName;
   $("planArea").textContent = plan.area;
-  $("travelCondition").textContent = `${transportName} / ${travelLimit}分以内`;
+  $("travelCondition").textContent = `${transportName} / ${travelLimit}以内`;
   $("rainPlan").textContent = `雨なら「${plan.rainPlan.title}」に変更。`;
   $("rainSearch").href = mapSearch(plan.area, plan.rainPlan.query);
   $("checklist").textContent = plan.checklist;
@@ -592,8 +600,8 @@ async function shareActivePlan() {
 function formatPlanForSharing(plan) {
   const stops = plan.stops.map((stop) => `${stop.time}　${stop.title}`).join("\n");
   const transportName = plan.transportName || transportNames[plan.transport] || transportNames.transit;
-  const travelLimit = plan.travelLimit || 30;
-  return `${plan.title}\n${plan.dateLabel} ${plan.startTime} / ${plan.area}\n${plan.people}人・${transportName}・片道${travelLimit}分以内\nひとり約${yen(plan.estimatedCost.perPerson)}\n\n${stops}\n\nよりみちで作成`;
+  const travelLimit = formatTravelLimit(plan.travelLimit || 30);
+  return `${plan.title}\n${plan.dateLabel} ${plan.startTime} / ${plan.area}\n${plan.people}人・${transportName}・片道${travelLimit}以内\nひとり約${yen(plan.estimatedCost.perPerson)}\n\n${stops}\n\nよりみちで作成`;
 }
 
 async function copyText(text) {

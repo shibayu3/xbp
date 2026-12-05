@@ -15,7 +15,7 @@
         <button class="nav-button active" data-view="planner">計画をつくる</button>
         <button class="nav-button" data-view="saved">保存した計画 <span id="savedCount">0</span></button>
       </nav>
-      <div class="top-tag"><span></span> いつもの日を、ちょっと特別に</div>
+      <div class="top-tag"><span></span> いつもの日をちょっと特別に</div>
     </header>
 
     <main>
@@ -31,7 +31,7 @@
           <div class="hero-content">
             <p class="eyebrow"><span class="sun-mark">✳</span> YOUR PERSONAL OUTING PLANNER</p>
             <h1>「どこ行く？」を、<br><em>今日でおしまい。</em></h1>
-            <p class="hero-lede">相手と気分を教えてくれたら、あとはおまかせ。<br>行程も予算も、まるごと考えます。</p>
+            <p class="hero-lede">相手と気分を教えてくれたらあとはおまかせ。<br>行程も予算もまるごと考えます。</p>
             <a href="#planner" class="hero-cta">おでかけを計画する <span>↓</span></a>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -40,7 +40,7 @@
             <div class="road"></div>
             <div class="art-caption">a little adventure<br>is waiting for you.</div>
           </div>
-          <span class="hero-index">日本の景色に、ふらっと出かけよう</span>
+          <span class="hero-index">日本の景色にふらっと出かけよう</span>
           <div class="hero-photo-caption" id="heroPhotoCaption">富士山と桜</div>
           <div class="hero-slider-controls" role="group" aria-label="背景写真の操作">
             <button class="hero-arrow" id="heroPrevious" type="button" aria-label="前の写真">‹</button>
@@ -100,6 +100,11 @@
                       <option value="30" selected>30分以内</option>
                       <option value="60">1時間以内</option>
                       <option value="120">2時間以内</option>
+                      <option value="180">3時間以内</option>
+                      <option value="240">4時間以内</option>
+                      <option value="300">5時間以内</option>
+                      <option value="360">6時間以内</option>
+                      <option value="480">8時間以内</option>
                     </select>
                   </label>
                 </fieldset>
@@ -113,13 +118,7 @@
                 <fieldset class="form-group">
                   <legend><span class="step-number">06</span> 何時から？</legend>
                   <label class="select-field"><span class="sr-only">開始時刻</span>
-                    <select id="startTimeSelect">
-                      <option value="09:30">9:30ごろ</option>
-                      <option value="10:00">10:00ごろ</option>
-                      <option value="10:30" selected>10:30ごろ</option>
-                      <option value="11:00">11:00ごろ</option>
-                      <option value="13:00">13:00ごろ</option>
-                    </select>
+                    <input id="startTimeSelect" type="time" value="10:30" step="60" required>
                   </label>
                 </fieldset>
               </div>
@@ -234,7 +233,7 @@
               <div><small>出発前のチェック</small><p id="checklist"></p></div>
             </article>
           </div>
-          <p class="disclaimer">場所は検索候補です。営業日・料金・予約状況は、訪問前に各施設でご確認ください。</p>
+          <p class="disclaimer">場所は検索候補です。営業日・料金・予約状況は訪問前に各施設でご確認ください。</p>
         </section>
       </section>
 
@@ -244,7 +243,7 @@
         <div class="saved-empty" id="savedEmpty"><span>✳</span><h2>まだ計画はありません</h2><p>気になるプランを作って、♡保存するを押してね。</p><button id="startPlanning">計画をつくる →</button></div>
       </section>
     </main>
-    <footer class="footer"><span>お出かけ</span><span>行き先から、いい一日へ。</span><span>Plan ideas, not live booking information.</span></footer>
+    <footer class="footer"><span>お出かけ</span><span>行き先からいい一日へ。</span><span>Plan ideas, not live booking information.</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="game.js"></script>
