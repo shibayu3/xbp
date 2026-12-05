@@ -169,10 +169,9 @@ function persistPlans() {
 }
 
 function initializeHeroSlider() {
-  const hero = document.querySelector(".hero");
   const slides = Array.from(document.querySelectorAll(".hero-slide"));
   const dots = Array.from(document.querySelectorAll(".hero-dot"));
-  const captions = ["富士山と桜", "京都の町並み", "夜の街を散策", "千本鳥居の参道", "古都の夕景"];
+  const captions = ["富士山と桜", "京都の町並み", "夜の街を散策", "千本鳥居の参道", "東京タワーの夕景"];
   const count = $("heroSlideCount");
   const caption = $("heroPhotoCaption");
   const pauseButton = $("heroPause");
@@ -202,7 +201,7 @@ function initializeHeroSlider() {
 
   function startAutoplay() {
     stopAutoplay();
-    if (paused || reducedMotion.matches || document.hidden || hero.matches(":hover") || hero.contains(document.activeElement)) return;
+    if (paused || reducedMotion.matches || document.hidden) return;
     timer = window.setInterval(() => showSlide(activeIndex + 1), 6500);
   }
 
@@ -223,12 +222,6 @@ function initializeHeroSlider() {
     pauseButton.textContent = paused ? "▶" : "Ⅱ";
     pauseButton.setAttribute("aria-label", paused ? "スライドショーを再生" : "スライドショーを一時停止");
     startAutoplay();
-  });
-  hero.addEventListener("mouseenter", stopAutoplay);
-  hero.addEventListener("mouseleave", startAutoplay);
-  hero.addEventListener("focusin", stopAutoplay);
-  hero.addEventListener("focusout", (event) => {
-    if (!hero.contains(event.relatedTarget)) startAutoplay();
   });
   document.addEventListener("visibilitychange", startAutoplay);
   if (reducedMotion.matches) pauseButton.hidden = true;
