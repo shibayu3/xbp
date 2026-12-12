@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEAT SIGNAL | 気づきを優しさに。</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: "Noto Sans JP", sans-serif;
+color: #292929;
+background: #fff;
+line-height: 1.9;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+img {
+width: 100%;
+display: block;
+object-fit: cover;
+border-radius: 12px;
+}
+
+header {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(255,255,255,.96);
+border-bottom: 1px solid #eee;
+}
+
+.nav {
+max-width: 1150px;
+margin: auto;
+padding: 14px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 20px;
+}
+
+.logo {
+font-size: 22px;
+font-weight: 900;
+color: #f47721;
+letter-spacing: 1px;
+}
+
+.nav-links {
+display: flex;
+gap: 17px;
+flex-wrap: wrap;
+font-size: 12px;
+font-weight: bold;
+}
+
+.nav-links a:hover {
+color: #f47721;
+}
+
+section {
+padding: 85px 24px;
+scroll-margin-top: 90px;
+}
+
+.container {
+max-width: 1050px;
+margin: auto;
+}
+
+.section-label {
+color: #f47721;
+text-align: center;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 3px;
+}
+
+.section-title {
+text-align: center;
+font-size: 32px;
+font-weight: 900;
+margin: 5px 0 12px;
+}
+
+.section-description {
+text-align: center;
+color: #777;
+margin-bottom: 42px;
+font-size: 14px;
+}
+
+.hero {
+background: #fff3e9;
+padding: 90px 24px;
+}
+
+.hero-inner {
+max-width: 1100px;
+margin: auto;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 55px;
+}
+
+.hero-label {
+color: #f47721;
+font-weight: bold;
+letter-spacing: 3px;
+font-size: 13px;
+}
+
+.hero h1 {
+font-size: clamp(40px, 5vw, 68px);
+line-height: 1.3;
+margin: 20px 0;
+}
+
+.hero h1 span {
+color: #f47721;
+}
+
+.hero p {
+color: #555;
+margin-bottom: 28px;
+}
+
+.hero-button {
+display: inline-block;
+padding: 12px 27px;
+border-radius: 30px;
+background: #f47721;
+color: white;
+font-weight: bold;
+}
+
+.hero-button:hover {
+background: #dc6417;
+}
+
+.hero-image {
+background: white;
+padding: 15px;
+border-radius: 22px;
+box-shadow: 0 12px 35px #00000012;
+}
+
+.hero-image img {
+aspect-ratio: 1 / 1;
+}
+
+.light {
+background: #fafafa;
+}
+
+.orange {
+background: #fff4eb;
+}
+
+.two-column {
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 38px;
+}
+
+.two-column img {
+aspect-ratio: 4 / 3;
+}
+
+.content h3 {
+font-size: 23px;
+margin-bottom: 12px;
+}
+
+.content p {
+color: #555;
+margin-bottom: 13px;
+}
+
+.design-box {
+background: white;
+padding: 30px;
+border-radius: 16px;
+border-left: 5px solid #f47721;
+margin-top: 35px;
+}
+
+.design-box h3 {
+font-size: 20px;
+margin-bottom: 12px;
+}
+
+.design-box p {
+color: #555;
+}
+
+.prototype-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 25px;
+}
+
+.prototype-grid img {
+aspect-ratio: 4 / 3;
+}
+
+.photo-caption {
+font-size: 13px;
+color: #777;
+margin-top: 9px;
+}
+
+.pov-box {
+background: white;
+padding: 25px;
+border-radius: 13px;
+margin-bottom: 18px;
+border-left: 5px solid #f47721;
+}
+
+.pov-box h3 {
+color: #f47721;
+margin-bottom: 8px;
+}
+
+.pov-box p {
+color: #555;
+}
+
+.product-image {
+background: white;
+padding: 18px;
+border-radius: 18px;
+}
+
+.product-image img {
+aspect-ratio: 1 / 1;
+}
+
+.product-details {
+margin-top: 35px;
+background: white;
+border-radius: 16px;
+padding: 28px;
+}
+
+.product-details h3 {
+font-size: 21px;
+margin-bottom: 12px;
+}
+
+.product-details p {
+color: #555;
+}
+
+/* 制作過程 */
+.process-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 24px;
+}
+
+.process-card {
+background: #fafafa;
+padding: 15px;
+border-radius: 14px;
+}
+
+.process-card img {
+aspect-ratio: 4 / 3;
+margin-bottom: 12px;
+}
+
+.process-card h3 {
+margin-bottom: 6px;
+}
+
+.process-card p {
+font-size: 14px;
+color: #666;
+}
+
+.process-result {
+margin-top: 35px;
+background: #fff4eb;
+padding: 28px;
+border-radius: 15px;
+border-left: 5px solid #f47721;
+}
+
+.process-result h3 {
+color: #f47721;
+margin-bottom: 10px;
+}
+
+.process-result p {
+color: #555;
+}
+
+/* 制作方法 */
+.method-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.method-card {
+background: white;
+border-radius: 14px;
+padding: 15px;
+}
+
+.method-card img {
+width: 100%;
+aspect-ratio: 4 / 3;
+object-fit: cover;
+margin-bottom: 12px;
+}
+
+.method-card h3 {
+margin-bottom: 7px;
+}
+
+.method-card p {
+font-size: 14px;
+color: #666;
+}
+
+.equipment-list {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 15px;
+}
+
+.equipment-item {
+background: white;
+padding: 22px 10px;
+text-align: center;
+border-radius: 12px;
+font-weight: bold;
+}
+
+.equipment-item span {
+display: block;
+font-size: 27px;
+margin-bottom: 5px;
+}
+
+/* 参考動画 */
+.video-card {
+max-width: 650px;
+margin: auto;
+background: white;
+padding: 25px;
+border-radius: 15px;
+display: flex;
+gap: 20px;
+align-items: center;
+box-shadow: 0 5px 20px #00000008;
+}
+
+.video-icon {
+min-width: 65px;
+height: 65px;
+border-radius: 15px;
+background: #fff0e4;
+color: #f47721;
+display: grid;
+place-items: center;
+font-size: 26px;
+}
+
+.video-info h3 {
+margin-bottom: 5px;
+}
+
+.video-info p {
+color: #777;
+font-size: 14px;
+margin-bottom: 8px;
+}
+
+.video-link {
+color: #f47721;
+font-weight: bold;
+font-size: 14px;
+}
+
+.reflection-text {
+max-width: 760px;
+margin: auto;
+color: #555;
+line-height: 2.2;
+}
+
+.reflection-text p {
+margin-bottom: 15px;
+}
+
+footer {
+background: #242424;
+color: white;
+text-align: center;
+padding: 35px 20px;
+}
+
+footer strong {
+color: #f47721;
+font-size: 22px;
+}
+
+footer p {
+color: #aaa;
+font-size: 12px;
+margin-top: 5px;
+}
+
+@media (max-width: 750px) {
+.nav {
+flex-direction: column;
+gap: 8px;
+}
+
+.nav-links {
+justify-content: center;
+gap: 8px 13px;
+}
+
+.hero {
+padding: 60px 20px;
+}
+
+.hero-inner,
+.two-column {
+grid-template-columns: 1fr;
+}
+
+.hero-image {
+max-width: 450px;
+margin: auto;
+}
+
+section {
+padding: 65px 20px;
+}
+
+.section-title {
+font-size: 27px;
+}
+
+.prototype-grid,
+.process-grid,
+.method-grid {
+grid-template-columns: 1fr;
+}
+
+.equipment-list {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.video-card {
+align-items: flex-start;
+padding: 18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="nav">
+<a href="#" class="logo">SEAT SIGNAL</a>
+
+<div class="nav-links">
+<a href="#design">取り組む課題</a>
+<a href="#prototype">プロトタイプ</a>
+<a href="#pov">課題の整理</a>
+<a href="#product">完成品</a>
+<a href="#process">制作過程</a>
+<a href="#method">制作方法</a>
+<a href="#video">参考動画</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<!-- TOP -->
+<section class="hero">
+<div class="hero-inner">
+<div>
+<div class="hero-label">DESIGN FOR OTHERS</div>
+<h1>気づきを<br><span>優しさに。</span></h1>
+
+<p>
+言葉にしなくても必要なサポートを伝えられる。
+日常の移動を少しでも過ごしやすくするために考えた
+新しいサインの提案。
+</p>
+</a>
+</div>
+
+<div class="hero-image">
+<img src="images/IMG_4261.jpeg" alt="SEAT SIGNAL完成品">
+</div>
+</div>
+</section>
+
+<!-- 取り組む課題 -->
+<section class="light" id="design">
+<div class="container">
+<div class="section-label">01 / DESIGN FOR OTHERS</div>
+<h2 class="section-title">取り組む課題</h2>
+<p class="section-description">
+誰のためにどのような問題を解決するのか。
+</p>
+
+<div class="two-column">
+<img src="images/69FD05D9-0D3D-4B31-A157-8B550576268C.jpeg" alt="課題を考える様子">
+
+<div class="content">
+<h3>優先席を必要としていても周囲に伝えにくい。</h3>
+
+<p>
+電車やバスには優先席があるが外見だけでは
+サポートを必要としているか分からない人もいる。
+</p>
+
+<p>
+また自分から事情を説明することに抵抗を感じる人もいる。
+そこで言葉を使わずに意思を伝えられる方法を考えた。
+</p>
+</div>
+</div>
+
+<div class="design-box">
+<h3>この作品で目指すこと</h3>
+<p>
+優先席を必要としている人が自分の状況を伝えやすくなり、
+周囲の人も自然に気づいて行動できるようなきっかけを作る。
+</p>
+</div>
+</div>
+</section>
+
+<!-- プロトタイプ -->
+<section id="prototype">
+<div class="container">
+<div class="section-label">02 / PROTOTYPE</div>
+<h2 class="section-title">プロトタイプ</h2>
+<p class="section-description">
+最初に考えたアイデアをスケッチした。
+</p>
+
+<div class="prototype-grid">
+<div>
+<img src="images/IMG_4259.jpeg" alt="最初のアイデアスケッチ">
+<p class="photo-caption">最初に考えたデザインのスケッチ</p>
+</div>
+</section>
+
+<!-- 課題の整理 -->
+<section class="light" id="pov">
+<div class="container">
+<div class="section-label">03 / POV & HMW</div>
+<h2 class="section-title">課題の整理</h2>
+<p class="section-description">
+ユーザーの視点から解決したい問題を整理した。
+</p>
+
+<div class="pov-box">
+<h3>POV（ユーザーの視点）</h3>
+<p>
+優先席を必要としている人は周囲に自分の事情を説明することに
+抵抗を感じる場合があるため、言葉を使わずに必要なサポートを
+伝えられる方法を必要としている。
+</p>
+</div>
+
+<div class="pov-box">
+<h3>HMW（どのようにすれば？）</h3>
+<p>
+どのようにすれば優先席を必要としている人が
+周囲に気を使いすぎることなく、自分の意思を
+分かりやすく伝えられるだろうか。
+</p>
+</div>
+</div>
+</section>
+
+<!-- 完成品 -->
+<section class="orange" id="product">
+<div class="container">
+<div class="section-label">04 / COMPLETED PRODUCT</div>
+<h2 class="section-title">完成した製品</h2>
+<p class="section-description">
+アイデアを実際の製品として形にした。
+</p>
+
+<div class="two-column">
+<div class="product-image">
+<img src="images/IMG_4214.jpeg" alt="完成したSEAT SIGNAL">
+</div>
+
+<div class="content">
+<h3>SEAT SIGNAL</h3>
+
+<p>
+優先席を必要としていることを
+周囲に視覚的に伝えるためのサインである。
+</p>
+
+<p>
+座っている人のマークを取り入れ、
+何を伝えるための製品なのかが分かりやすいようにした。
+</p>
+
+<p>
+この製品をきっかけに周囲の人が相手の状況に気づき、
+自然と思いやりのある行動につながることを目指している。
+</p>
+</div>
+</div>
+
+<div class="product-details">
+<h3>製品の特徴</h3>
+<p>
+外側の透明な円形パーツと内側の白いパーツを
+組み合わせたデザインにした。
+表面にはSEAT SIGNALの文字とピクトグラムで座っている人を配置し、
+必要としているサポートが伝わるように工夫した。
+</p>
+</div>
+</div>
+</section>
+
+<!-- 失敗と改良 -->
+<section id="process">
+<div class="container">
+<div class="section-label">05 / IMPROVEMENT</div>
+<h2 class="section-title">制作過程と改良</h2>
+<p class="section-description">
+一度目の失敗をもとに改良を重ね、完成を目指した。
+</p>
+
+<div class="process-grid">
+<div class="process-card">
+<img src="images/IMG_4258.jpeg" alt="一度目の制作で失敗した製品">
+
+<h3>01. 最初の制作（失敗）</h3>
+<p>
+外側の円形部分のレーザーカットは問題なくできたが
+内側の3Dプリンターで作成した部分は文字が小さすぎたため、
+印刷時につぶれてしまい、きれいに仕上がらなかった。
+</p>
+</div>
+
+<div class="process-card">
+<img src="images/IMG_4206.jpeg" alt="改良後に完成した製品">
+
+<h3>02. デザインの改良（成功）</h3>
+<p>
+文字の大きさや形状を見直し、
+細かい部分がつぶれにくくなるようにデータを修正した。
+その結果2回目は文字もはっきりと印刷され、
+きれいに仕上げることができた。
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 制作方法 -->
+<section class="light" id="method">
+<div class="container">
+<div class="section-label">06 / PRODUCTION METHOD</div>
+<h2 class="section-title">制作方法</h2>
+<p class="section-description">
+それぞれの機材の特徴を生かして製品を制作した。
+</p>
+
+<div class="method-grid">
+
+<div class="method-card">
+<img src="images/IMG_4206.jpeg" alt="3Dプリンターで制作したパーツ">
+<h3>3Dプリンター</h3>
+<p>
+内側の白い円形パーツを制作した。
+SEAT SIGNALの文字や座っている人のマークなど
+立体的な形状を表現するために使用した。
+</p>
+</div>
+
+<div class="method-card">
+<img src="images/IMG_4260.jpeg" alt="レーザーカットしたパーツ">
+<h3>レーザーカット</h3>
+<p>
+外側の透明な円形パーツを制作した。
+内側のパーツを囲む形にすることで
+全体をまとまりのあるデザインに仕上げた。
+またバッグなどにつけられるようにキーホルダー用の
+穴をあけた。
+</p>
+</div>
+
+<div class="method-card">
+<img src="images/IMG_4212.jpeg" alt="UVプリンターでの制作風景">
+<h3>UVプリンター</h3>
+<p>
+今回は初めてUVプリンターを使用した。
+最初は操作方法が分からず難しそうに感じたが
+実際に作業することで使い方を学ぶことができた。
+自分たちのデザインを機械で印刷する体験ができ、
+ものづくりの面白さを感じた。
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 使用機材 -->
+<section class="orange" id="equipment">
+<div class="container">
+<div class="section-label">07 / EQUIPMENT</div>
+<h2 class="section-title">使用機材・材料</h2>
+<p class="section-description">
+今回の制作で使用した機材。
+</p>
+
+<div class="equipment-list">
+<div class="equipment-item">
+<span>💻</span>
+パソコン
+</div>
+
+<div class="equipment-item">
+<span>🖥️</span>
+Fusion 360
+</div>
+
+<div class="equipment-item">
+<span>🖨️</span>
+3Dプリンター
+</div>
+
+<div class="equipment-item">
+<span>🎨</span>
+UVプリンター
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- 参考動画 -->
+<section id="video">
+<div class="container">
+<div class="section-label">08 / REFERENCE</div>
+<h2 class="section-title">参考にした動画</h2>
+<p class="section-description">
+制作の際に参考にした動画を紹介する。
+</p>
+
+<div class="video-card">
+<div class="video-icon">▶</div>
+
+<div class="video-info">
+<h3>UVプリンターの使い方</h3>
+<p>
+UVプリンターでパソコンの内容を参考にした動画。
+</p>
+
+<a
+href="https://youtu.be/OdVjmMNxeI8?si=4tpyc7BBQysnzjRZ"
+target="_blank"
+rel="noopener noreferrer"
+class="video-link"
+>
+動画を見る →
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 制作を通して -->
+<section id="reflection">
+<div class="container">
+<div class="section-label">09 / REFLECTION</div>
+<h2 class="section-title">制作を通して</h2>
+<p class="section-description">
+今回の制作で学んだことや感じたこと。
+</p>
+
+<div class="reflection-text">
+<p>
+今回の制作を通して、普段の生活の中にある小さな困りごとに
+目を向けることの大切さを学んだ。アイデアを考えるだけでなく、
+実際に形にすることでデザインや使いやすさについて
+深く考える機会になった。
+</p>
+
+<p>
+またFusion 360や3Dプリンター、レーザーカット、
+UVプリンターなどを同時に使うことも貴重な経験となった。
+初めてUVプリンターを使ったことも印象に残っている。
+</p>
+
+<p>
+最初の制作では文字がつぶれてしまったが
+原因を考えてデザインを修正することで
+最終的にきれいに仕上げることができた。
+今回の経験から失敗しても原因を考えて改善することが
+大切だと感じた。
+</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>SEAT SIGNAL</strong>
+<p>気づきを優しさに。</p>
+<p>PRODUCT DESIGN PROJECT/デジファブ</p>
+</footer>
+
+</body>
+</html>
